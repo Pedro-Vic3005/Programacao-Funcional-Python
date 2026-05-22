@@ -33,13 +33,17 @@ def exibir_gastos_por_categoria(categoria):
     print(f"Todos os gastos com a categoria {categoria}:")
     for c in categoria_unica:
         print(f"Descricao: {c['descricao']} , Valor: {c['valor']}")
+    media_catelgoria_unica = reduce(lambda x,y:x+y['valor'],categoria_unica,0)/len(categoria_unica)
+    print(f"Media de Gastos da categoria {categoria}: R${media_catelgoria_unica:.2f}")
 
 def exibir_todas_as_categorias():
     categorias = set(map(lambda c: c['categoria'],gastos))
-    print(f"Exibindo todas as categorias: {categorias}")
+    print(f"\nExibindo todas as categorias: ")
+    for c in categorias:
+        print(f"->{c}")
+    
 
 def apresentar_menu():
-    
     
     print("\n\n==========================================")
     print("||BEM VINDO AO SEU CONTROLADOR DE GASTOS||")
@@ -53,7 +57,7 @@ def apresentar_menu():
     print("(6)-Exibir todas as categorias de Gastos")
     print("(0)-Sair do Gerenciador\n")
 
-    opcao = int(input("Digite a opcao desejada: \n"))
+    opcao = int(input("Digite a opcao desejada: "))
 
     if opcao == 1:
         informar_gasto()
@@ -64,7 +68,7 @@ def apresentar_menu():
     elif opcao == 4:
         exibir_gasto_medio()
     elif opcao == 5:
-        categoria = input("Digite a categoria desejada: \n")
+        categoria = input("\nDigite a categoria desejada: ")
         exibir_gastos_por_categoria(categoria)
     elif opcao == 6:
         exibir_todas_as_categorias()
