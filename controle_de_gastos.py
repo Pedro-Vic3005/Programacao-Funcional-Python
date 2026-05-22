@@ -1,6 +1,6 @@
 from functools import reduce
 from input import gastos_exemplo as ge
-gastos = ge
+gastos = []
 
 def informar_gasto():
     descricao = input("Digite a descricao do gasto: ")
