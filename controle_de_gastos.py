@@ -13,44 +13,45 @@ def solicitar_informacoes():
 
 def gerar_historico(gastos):
     print("Historico de Gastos:")
-    exibir_informacao(gastos)
+    return exibir_informacao(gastos)
 
 def exibir_informacao(lista):
-    for g in lista:
-        print(f"Descricao: {g['descricao']}, Categoria: {g['categoria']}, Valor: {g['valor']}")
+    return reduce(lambda _,g: print(f"Descricao: {g['descricao']}, Categoria: {g['categoria']}, Valor: {g['valor']}"), lista, None)
 
 def maior_gasto(gastos):
     maior_valor = max(map(lambda v: v['valor'],gastos))
     maiores_itens = list(filter(lambda v: v['valor'] == maior_valor, gastos))
-    exibir_informacao(maiores_itens)
+    return exibir_informacao(maiores_itens)
+
+def calculo_media (valor,size):
+    return valor/size
 
 def gasto_medio(gastos):
     tamanho = len(gastos)
     if tamanho!=0:
-        total_gastos = reduce(lambda x,y: x+y['valor'],gastos,0)
-        gasto_medio = total_gastos/tamanho
-        exibir_gasto_medio(gasto_medio,"Gastos")
+        return exibir_gasto_medio(calculo_media(reduce(lambda x,y: x+y['valor'],gastos,0),tamanho),"Gastos")
     else:
-        print("Voce nao possui gastos!")
+        return print("Voce nao possui gastos!")
 
 def exibir_gasto_medio(gm,local):
-    print(f"Seu gasto medio em {local}: R${gm:.2f}")
+    return print(f"Seu gasto medio em {local}: R${gm:.2f}")
 
 def gastos_por_categoria(gastos,categoria):
     categoria_unica = list(filter(lambda c: c['categoria'] == categoria, gastos))
-    print(f"Todos os gastos com a categoria {categoria}:")
-    exibir_informacao(categoria_unica)
-    media_categoria_unica = reduce(lambda x,y:x+y['valor'],categoria_unica,0)/len(categoria_unica)
-    exibir_gasto_medio(media_categoria_unica,categoria)
+    
+    return (
+        print(f"Todos os gastos com a categoria {categoria}:")
+        or exibir_informacao(categoria_unica)
+        or exibir_gasto_medio(calculo_media(reduce(lambda x,y:x+y['valor'],categoria_unica,0),len(categoria_unica)),categoria)
+    )
 
 def todas_as_categorias(gastos):
     categorias = set(map(lambda c: c['categoria'],gastos))
     print(f"\nExibindo todas as categorias: ")
-    exibir_categorias(categorias)
+    return exibir_categorias(categorias)
     
 def exibir_categorias(categorias):
-    for c in categorias:
-        print(f"->{c}")
+    return reduce(lambda _, c: print(f"->{c}"),categorias,None)
 
 def apresentar_menu(gastos):
     
