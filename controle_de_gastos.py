@@ -2,59 +2,9 @@ from functools import reduce
 from input import gastos_exemplo as ge
 gastos = ge
 
-def informar_gasto(gastos):
-    return gastos + [solicitar_informacoes()]
+menu = True
+while menu == True:
 
-def solicitar_informacoes():
-    descricao = input("Digite a descricao do gasto: ")
-    categoria = input("Digite a categoria do gasto: ")
-    valor = float(input("Digite o valor do gasto: "))
-    return {'descricao': descricao, 'categoria': categoria, 'valor': valor}
-
-def gerar_historico(gastos):
-    print("Historico de Gastos:")
-    return exibir_informacao(gastos)
-
-def exibir_informacao(lista):
-    return reduce(lambda _,g: print(f"Descricao: {g['descricao']}, Categoria: {g['categoria']}, Valor: {g['valor']}"), lista, None)
-
-def maior_gasto(gastos):
-    maior_valor = max(map(lambda v: v['valor'],gastos))
-    maiores_itens = list(filter(lambda v: v['valor'] == maior_valor, gastos))
-    return exibir_informacao(maiores_itens)
-
-def calculo_media (valor,size):
-    return valor/size
-
-def gasto_medio(gastos):
-    tamanho = len(gastos)
-    if tamanho!=0:
-        return exibir_gasto_medio(calculo_media(reduce(lambda x,y: x+y['valor'],gastos,0),tamanho),"Gastos")
-    else:
-        return print("Voce nao possui gastos!")
-
-def exibir_gasto_medio(gm,local):
-    return print(f"Seu gasto medio em {local}: R${gm:.2f}")
-
-def gastos_por_categoria(gastos,categoria):
-    categoria_unica = list(filter(lambda c: c['categoria'] == categoria, gastos))
-    
-    return (
-        print(f"Todos os gastos com a categoria {categoria}:")
-        or exibir_informacao(categoria_unica)
-        or exibir_gasto_medio(calculo_media(reduce(lambda x,y:x+y['valor'],categoria_unica,0),len(categoria_unica)),categoria)
-    )
-
-def todas_as_categorias(gastos):
-    categorias = set(map(lambda c: c['categoria'],gastos))
-    print(f"\nExibindo todas as categorias: ")
-    return exibir_categorias(categorias)
-    
-def exibir_categorias(categorias):
-    return reduce(lambda _, c: print(f"->{c}"),categorias,None)
-
-def apresentar_menu(gastos):
-    
     print("\n\n==========================================")
     print("||BEM VINDO AO SEU CONTROLADOR DE GASTOS||")
     print("==========================================\n")    
@@ -70,23 +20,46 @@ def apresentar_menu(gastos):
     opcao = int(input("Digite a opcao desejada: "))
 
     if opcao == 1:
-        gastos = informar_gasto(gastos)
+        descricao = input("Digite a descricao do gasto: ")
+        categoria = input("Digite a categoria do gasto: ")
+        valor = float(input("Digite o valor do gasto: "))
+        gastos = gastos + [{'descricao': descricao, 'categoria': categoria, 'valor': valor}]
+
     elif opcao == 2:
-        gerar_historico(gastos)
+        print("Historico de Gastos:")
+        list(map(lambda g: print(f"Descricao: {g['descricao']}, Categoria: {g['categoria']}, Valor: {g['valor']}"), gastos))    
+
     elif opcao == 3:
-        maior_gasto(gastos)
+        maior_valor = max(map(lambda v: v['valor'], gastos))
+        maiores_itens = list(filter(lambda v: v['valor'] == maior_valor, gastos))
+        list(map(lambda g: print(f"Descricao: {g['descricao']}, Categoria: {g['categoria']}, Valor: {g['valor']}"), maiores_itens))
+
     elif opcao == 4:
-        gasto_medio(gastos)
+        tamanho = len(gastos)
+        if tamanho != 0:
+            gasto_medio_valor = reduce(lambda x, y: x + y['valor'], gastos, 0) / tamanho
+            print(f"Seu gasto medio em Gastos: R${gasto_medio_valor:.2f}")
+        else:
+            print("Voce nao possui gastos!")
+
     elif opcao == 5:
         categoria = input("\nDigite a categoria desejada: ")
-        gastos_por_categoria(gastos,categoria)
-    elif opcao == 6:
-        todas_as_categorias(gastos)
-    elif opcao == 0:
-        return False,gastos
-    
-    return True,gastos
+        categoria_unica = list(filter(lambda c: c['categoria'] == categoria, gastos))
+        tamanho_categoria_unica = len(categoria_unica)
+        if (tamanho_categoria_unica==0):
+            print("Nenhum gasto encontrado para a categoria", categoria)
+        else:
+            print(f"Todos os gastos com a categoria {categoria}:")
+            list(map(lambda g: print(f"Descricao: {g['descricao']}, Categoria: {g['categoria']}, Valor: {g['valor']}"), categoria_unica))
+            gasto_medio_categoria = reduce(lambda x, y: x + y['valor'], categoria_unica, 0) / tamanho_categoria_unica
+            print(f"Seu gasto medio em {categoria}: R${gasto_medio_categoria:.2f}")
+            gasto_total_categoria = reduce(lambda x, y: x + y['valor'], categoria_unica, 0)
+            print(f"Seu gasto total na categoria {categoria}: R${gasto_total_categoria:.2f}")
 
-menu=True
-while(menu==True):
-    menu,gastos=apresentar_menu(gastos)
+    elif opcao == 6:
+        categorias = set(map(lambda c: c['categoria'], gastos))
+        print(f"\nExibindo todas as categorias: ")
+        list(map(lambda c: print(f"->{c}"), categorias))
+
+    elif opcao == 0:
+        menu = False
